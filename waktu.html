@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>WAKTU — Jam Digital</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c2e;--panel2:#1b2640;--text:#f4f7ff;--muted:#9ba8c2;--accent:#7c9cff;--accent2:#a58bff;--line:#293550;--danger:#ff7185;--good:#63d6ae;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#28345c 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}
+.app{max-width:760px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 24px}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand span{color:var(--accent)}.date{color:var(--muted);font-size:12px;margin-top:4px}.iconbtn{background:var(--panel);border:1px solid var(--line);width:42px;height:42px;border-radius:14px;font-size:18px}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(145deg,#202e50,#151d32 70%);color:#f4f7ff;border:1px solid #354365;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero .clock{color:#ffffff}
+.hero .hero-date{color:#c4cde0}
+.hero .eyebrow{color:#b9c8e8}
+.hero .pill{color:#e6edff}
+.hero:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#7c9cff18;right:-65px;top:-90px}.eyebrow{color:#aebde0;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.clock{font-size:clamp(54px,14vw,88px);font-weight:300;letter-spacing:-4px;line-height:1.2;margin:12px 0 4px;font-variant-numeric:tabular-nums}.seconds{font-size:.42em;color:var(--accent);letter-spacing:-1px}.hero-date{color:#b5c0d6;font-size:14px}.pill{display:inline-flex;gap:7px;align-items:center;background:#ffffff10;border:1px solid #ffffff15;border-radius:99px;padding:8px 12px;font-size:12px;color:#dce5ff;margin-top:18px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.citytime{font-size:25px;font-weight:650;font-variant-numeric:tabular-nums}.city{font-weight:700}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0e1525ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px max(8px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));gap:2px}.tab{background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;padding:7px 9px;border-radius:14px;font-size:10px}.tab .ico{font-size:19px}.tab.active{color:var(--accent);background:#7c9cff18}
+.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:white;padding:12px 17px;border-radius:14px;font-weight:750}.secondary{background:var(--panel2);border:1px solid var(--line);padding:11px 15px;border-radius:13px}.danger{color:var(--danger);background:#ff71851a;padding:9px 12px;border-radius:11px}.small{padding:8px 11px;font-size:12px}
+input,select{background:#0e1628;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;outline:none}input:focus,select:focus{border-color:var(--accent)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field{margin:12px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{text-align:center;padding:28px 10px;color:var(--muted)}.alarmtime{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.switch{width:46px;height:27px;background:#3a4660;border-radius:99px;position:relative;flex:none}.switch:after{content:"";position:absolute;width:21px;height:21px;top:3px;left:3px;background:white;border-radius:50%;transition:.2s}.switch.on{background:var(--accent)}.switch.on:after{left:22px}
+.bigdisplay{text-align:center;padding:35px 10px 25px}.bigdigits{font-size:clamp(48px,13vw,76px);font-weight:300;letter-spacing:-3px;font-variant-numeric:tabular-nums}.actionrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.lap{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.ring{width:210px;height:210px;border:5px solid #293653;border-top-color:var(--accent);border-radius:50%;margin:8px auto 18px;display:grid;place-items:center}.ring .bigdigits{font-size:43px}
+.settingsline{padding:14px 0;border-bottom:1px solid var(--line)}.toast{position:fixed;z-index:30;bottom:90px;left:50%;transform:translateX(-50%);background:#e9efff;color:#111a2b;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}
+@media(min-width:600px){.app{padding-top:30px}.hero{padding:38px}.tabs{gap:14px}.tab{min-width:80px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">◷ <span>WAKTU</span></div><div class="date" id="topDate">Jam dan waktu dalam satu tempat</div></div><button class="iconbtn" id="themeBtn" aria-label="Ganti tema">☼</button></header>
+
+<section class="page active" id="page-clock">
+<div class="hero"><div class="eyebrow">Waktu sekarang</div><div class="clock" id="mainClock">00:00<span class="seconds" id="mainSeconds">:00</span></div><div class="hero-date" id="mainDate">Memuat tanggal…</div><div class="pill"><span class="dot"></span><span id="zoneLabel">Zona waktu perangkat</span></div></div>
+<div class="sectionhead"><h2>Jam dunia pilihan</h2><button class="secondary small" onclick="showPage('world')">Lihat semua</button></div>
+<div id="homeWorld"></div>
+<div class="card"><div class="row"><div><b>Zona waktu perangkat</b><div class="sub" id="deviceZone">—</div></div><span style="font-size:25px">🌐</span></div></div>
+</section>
+
+<section class="page" id="page-alarm">
+<div class="sectionhead"><div><h2>Alarm</h2><div class="muted">Atur pengingat waktumu</div></div><button class="primary" onclick="openAlarmForm()">＋ Tambah</button></div>
+<div id="alarmList"></div>
+<div class="muted" style="margin:14px 3px">Catatan: alarm browser hanya dapat berbunyi saat halaman tetap aktif. Izinkan audio/notifikasi jika diminta oleh browser.</div>
+</section>
+
+<section class="page" id="page-world">
+<div class="sectionhead"><div><h2>Jam dunia</h2><div class="muted">Waktu lokal di berbagai kota</div></div></div>
+<div class="field"><input id="citySearch" placeholder="Cari kota atau negara…" oninput="renderWorld()"></div>
+<div id="worldList"></div>
+</section>
+
+<section class="page" id="page-timer">
+<div class="sectionhead"><div><h2>Timer</h2><div class="muted">Hitung mundur sesuai kebutuhan</div></div></div>
+<div class="bigdisplay"><div class="ring"><div><div class="bigdigits" id="timerDisplay">00:00</div><div class="muted" id="timerStatus">Siap dimulai</div></div></div>
+<div class="formgrid" style="max-width:330px;margin:auto"><div><label>Jam</label><input type="number" id="timerHours" min="0" max="99" value="0"></div><div><label>Menit</label><input type="number" id="timerMinutes" min="0" max="59" value="5"></div><div><label>Detik</label><input type="number" id="timerSeconds" min="0" max="59" value="0"></div></div>
+<div class="actionrow"><button class="primary" id="timerStart" onclick="startTimer()">Mulai</button><button class="secondary" onclick="pauseTimer()">Jeda</button><button class="secondary" onclick="resetTimer()">Reset</button></div></div>
+</section>
+
+<section class="page" id="page-stopwatch">
+<div class="sectionhead"><div><h2>Stopwatch</h2><div class="muted">Ukur durasi dan catat putaran</div></div></div>
+<div class="bigdisplay"><div class="bigdigits" id="stopwatchDisplay">00:00.00</div><div class="actionrow"><button class="primary" id="swStart" onclick="toggleStopwatch()">Mulai</button><button class="secondary" onclick="addLap()">Putaran</button><button class="secondary" onclick="resetStopwatch()">Reset</button></div></div>
+<div class="card"><div class="row"><b>Putaran</b><span class="muted" id="lapCount">0 catatan</span></div><div id="lapList" class="empty">Belum ada putaran</div></div>
+</section>
+
+<section class="page" id="page-settings">
+<div class="sectionhead"><div><h2>Pengaturan</h2><div class="muted">Atur tampilan WAKTU</div></div></div>
+<div class="card">
+<div class="settingsline row"><div><b>Format 24 jam</b><div class="sub">Gunakan format 00:00–23:59</div></div><button class="switch on" id="formatSwitch" onclick="toggle24()"></button></div>
+<div class="settingsline row"><div><b>Detik pada jam utama</b><div class="sub">Tampilkan detik berjalan</div></div><button class="switch on" id="secondsSwitch" onclick="toggleSeconds()"></button></div>
+<div class="settingsline row"><div><b>Suara alarm dan timer</b><div class="sub">Bunyikan nada saat selesai</div></div><button class="switch on" id="soundSwitch" onclick="toggleSound()"></button></div>
+<div class="settingsline"><b>Zona waktu perangkat</b><div class="sub" id="settingsZone">—</div></div>
+</div>
+<div class="card"><b>Tentang WAKTU</b><p class="muted">WAKTU adalah jam digital sederhana dengan alarm, jam dunia, timer, dan stopwatch. Waktu dunia memakai basis zona waktu IANA dari perangkat/browser.</p><div class="sub">Versi 1.0 • Dibuat untuk penggunaan pribadi</div></div>
+</section>
+</div>
+
+<nav class="tabs">
+<button class="tab active" data-page="clock" onclick="showPage('clock')"><span class="ico">◷</span>Jam</button>
+<button class="tab" data-page="alarm" onclick="showPage('alarm')"><span class="ico">⏰</span>Alarm</button>
+<button class="tab" data-page="world" onclick="showPage('world')"><span class="ico">🌍</span>Dunia</button>
+<button class="tab" data-page="timer" onclick="showPage('timer')"><span class="ico">⌛</span>Timer</button>
+<button class="tab" data-page="stopwatch" onclick="showPage('stopwatch')"><span class="ico">⏱</span>Stopwatch</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div id="alarmModal" style="display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:18px">
+<div class="card" style="width:min(440px,100%);background:var(--panel);box-shadow:var(--shadow)">
+<div class="row"><h2 style="margin:0;font-size:19px">Tambah alarm</h2><button class="iconbtn" onclick="closeAlarmForm()">✕</button></div>
+<div class="field"><label>Waktu alarm</label><input type="time" id="alarmTime" value="07:00"></div>
+<div class="field"><label>Nama alarm</label><input id="alarmLabel" maxlength="35" placeholder="Contoh: Bangun pagi"></div>
+<div class="field"><label>Ulangi</label><div class="muted" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="daysChoices"></div></div>
+<div class="actionrow"><button class="secondary" onclick="closeAlarmForm()">Batal</button><button class="primary" onclick="saveAlarm()">Simpan alarm</button></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cities=[
+{name:"Jakarta",country:"Indonesia",zone:"Asia/Jakarta",flag:"🇮🇩"},
+{name:"Tokyo",country:"Jepang",zone:"Asia/Tokyo",flag:"🇯🇵"},
+{name:"Seoul",country:"Korea Selatan",zone:"Asia/Seoul",flag:"🇰🇷"},
+{name:"Singapore",country:"Singapura",zone:"Asia/Singapore",flag:"🇸🇬"},
+{name:"Bangkok",country:"Thailand",zone:"Asia/Bangkok",flag:"🇹🇭"},
+{name:"Dubai",country:"Uni Emirat Arab",zone:"Asia/Dubai",flag:"🇦🇪"},
+{name:"London",country:"Inggris",zone:"Europe/London",flag:"🇬🇧"},
+{name:"Paris",country:"Prancis",zone:"Europe/Paris",flag:"🇫🇷"},
+{name:"Berlin",country:"Jerman",zone:"Europe/Berlin",flag:"🇩🇪"},
+{name:"New York",country:"Amerika Serikat",zone:"America/New_York",flag:"🇺🇸"},
+{name:"Los Angeles",country:"Amerika Serikat",zone:"America/Los_Angeles",flag:"🇺🇸"},
+{name:"Sydney",country:"Australia",zone:"Australia/Sydney",flag:"🇦🇺"},
+{name:"Auckland",country:"Selandia Baru",zone:"Pacific/Auckland",flag:"🇳🇿"},
+{name:"Riyadh",country:"Arab Saudi",zone:"Asia/Riyadh",flag:"🇸🇦"}
+];
+let use24=true,showSeconds=true,soundOn=true,dark=true;
+let alarms=JSON.parse(localStorage.getItem("waktu_alarms")||"[]");
+let firedMinute="";
+let timerInterval=null,timerEnd=0,timerRemaining=0,timerRunning=false;
+let swRunning=false,swStart=0,swElapsed=0,swInterval=null,laps=[];
+let chosenDays=new Set();
+const dayNames=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+function saveAlarms(){localStorage.setItem("waktu_alarms",JSON.stringify(alarms))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2600)}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+name).classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name));if(name==="world")renderWorld();if(name==="alarm")renderAlarms()}
+function timeInZone(zone,seconds=true){return new Intl.DateTimeFormat("id-ID",{timeZone:zone,hour:"2-digit",minute:"2-digit",...(seconds?{second:"2-digit"}:{}),hour12:!use24}).format(new Date())}
+function dateInZone(zone){return new Intl.DateTimeFormat("id-ID",{timeZone:zone,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())}
+function tick(){
+ const now=new Date(),zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ $("mainClock").firstChild.textContent=timeInZone(zone,false);
+ $("mainSeconds").textContent=showSeconds?":"+new Intl.DateTimeFormat("id-ID",{timeZone:zone,second:"2-digit"}).format(now):"";
+ $("mainDate").textContent=dateInZone(zone);$("topDate").textContent=dateInZone(zone);
+ $("zoneLabel").textContent=zone;$("deviceZone").textContent=zone;$("settingsZone").textContent=zone;
+ $("mainSeconds").style.display=showSeconds?"inline":"none";
+ renderHomeWorld();checkAlarms();
+}
+function renderHomeWorld(){const picks=cities.slice(1,4);$("homeWorld").innerHTML=picks.map(c=>`<div class="card row"><div><div class="city">${c.flag} ${c.name}</div><div class="sub">${c.country}</div></div><div class="citytime">${timeInZone(c.zone,false)}</div></div>`).join("")}
+function renderWorld(){const q=($("citySearch").value||"").toLowerCase();$("worldList").innerHTML=cities.filter(c=>(c.name+" "+c.country).toLowerCase().includes(q)).map(c=>`<div class="card row"><div><div class="city">${c.flag} ${c.name}</div><div class="sub">${c.country} · ${c.zone}</div><div class="sub">${dateInZone(c.zone)}</div></div><div style="text-align:right"><div class="citytime">${timeInZone(c.zone)}</div><div class="sub">${offsetLabel(c.zone)}</div></div></div>`).join("")||'<div class="empty">Kota tidak ditemukan.</div>'}
+function offsetLabel(zone){try{let p=new Intl.DateTimeFormat("en-US",{timeZone:zone,timeZoneName:"shortOffset"}).formatToParts(new Date());return p.find(x=>x.type==="timeZoneName")?.value||""}catch(e){return ""}}
+function openAlarmForm(){chosenDays.clear();$("daysChoices").innerHTML=dayNames.map((d,i)=>`<label style="display:flex;align-items:center;gap:5px;background:var(--panel2);padding:8px 9px;border-radius:10px;color:var(--text)"><input type="checkbox" value="${i}" style="width:auto" onchange="this.checked?chosenDays.add(${i}):chosenDays.delete(${i})">${d}</label>`).join("");$("alarmModal").style.display="flex"}
+function closeAlarmForm(){$("alarmModal").style.display="none"}
+function saveAlarm(){const time=$("alarmTime").value;if(!time){toast("Pilih waktu alarm terlebih dahulu.");return}alarms.push({id:Date.now(),time,label:$("alarmLabel").value.trim()||"Alarm",days:[...chosenDays],enabled:true});saveAlarms();renderAlarms();closeAlarmForm();toast("Alarm berhasil disimpan.")}
+function renderAlarms(){if(!alarms.length){$("alarmList").innerHTML='<div class="card empty">⏰<br>Belum ada alarm.<br>Tekan Tambah untuk membuat alarm.</div>';return}
+ $("alarmList").innerHTML=alarms.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(a=>`<div class="card row"><div><div class="alarmtime">${a.time}</div><div class="city">${escapeHtml(a.label)}</div><div class="sub">${a.days.length? a.days.map(d=>dayNames[d]).join(" · "):"Sekali saja"}</div></div><div style="display:flex;align-items:center;gap:10px"><button class="switch ${a.enabled?"on":""}" onclick="toggleAlarm(${a.id})" aria-label="Aktifkan alarm"></button><button class="danger" onclick="deleteAlarm(${a.id})">✕</button></div></div>`).join("")}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toggleAlarm(id){const a=alarms.find(x=>x.id===id);a.enabled=!a.enabled;saveAlarms();renderAlarms()}
+function deleteAlarm(id){alarms=alarms.filter(a=>a.id!==id);saveAlarms();renderAlarms();toast("Alarm dihapus.")}
+function checkAlarms(){const d=new Date(),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),key=d.toDateString()+hm;if(d.getSeconds()!==0||firedMinute===key)return;const today=d.getDay();alarms.forEach(a=>{if(a.enabled&&a.time===hm&&(!a.days.length||a.days.includes(today))){firedMinute=key;alarmRings(a.label);if(!a.days.length)a.enabled=false;saveAlarms();renderAlarms()}})}
+function alarmRings(label){toast("⏰ Alarm: "+label);if(soundOn)beep(3);if("Notification"in window&&Notification.permission==="granted")new Notification("WAKTU — "+label,{body:"Alarm berbunyi sekarang."});}
+function beep(count=2){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();for(let i=0;i<count;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=i%2?880:660;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.35);g.gain.exponentialRampToValueAtTime(.18,ctx.currentTime+i*.35+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.35+.25);o.start(ctx.currentTime+i*.35);o.stop(ctx.currentTime+i*.35+.27)}}catch(e){}}
+function startTimer(){if(timerRunning)return;if(timerRemaining<=0){let h=+ $("timerHours").value||0,m=+$("timerMinutes").value||0,s=+$("timerSeconds").value||0;timerRemaining=(h*3600+m*60+s)*1000}if(timerRemaining<=0){toast("Masukkan durasi timer.");return}timerEnd=Date.now()+timerRemaining;timerRunning=true;$("timerStatus").textContent="Sedang berjalan";$("timerStart").textContent="Berjalan";clearInterval(timerInterval);timerInterval=setInterval(updateTimer,100);updateTimer()}
+function updateTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,timerEnd-Date.now());renderTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerRunning=false;$("timerStatus").textContent="Selesai!";$("timerStart").textContent="Mulai";toast("⌛ Timer selesai!");if(soundOn)beep(4);if("Notification"in window&&Notification.permission==="granted")new Notification("WAKTU — Timer selesai")}}
+function renderTimer(){let t=Math.ceil(timerRemaining/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;$("timerDisplay").textContent=h?`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`:`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
+function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,timerEnd-Date.now());timerRunning=false;clearInterval(timerInterval);$("timerStatus").textContent="Dijeda";$("timerStart").textContent="Lanjutkan";renderTimer()}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerRemaining=0;$("timerHours").value=0;$("timerMinutes").value=5;$("timerSeconds").value=0;$("timerStatus").textContent="Siap dimulai";$("timerStart").textContent="Mulai";$("timerDisplay").textContent="05:00"}
+function swFormat(ms){let cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")}`}
+function toggleStopwatch(){if(!swRunning){swStart=Date.now()-swElapsed;swRunning=true;$("swStart").textContent="Jeda";swInterval=setInterval(()=>{$("stopwatchDisplay").textContent=swFormat(Date.now()-swStart)},30)}else{swElapsed=Date.now()-swStart;swRunning=false;clearInterval(swInterval);$("swStart").textContent="Lanjutkan";$("stopwatchDisplay").textContent=swFormat(swElapsed)}}
+function addLap(){if(!swRunning&&!swElapsed){toast("Mulai stopwatch terlebih dahulu.");return}let t=swRunning?Date.now()-swStart:swElapsed; laps.unshift({n:laps.length+1,time:t,split:t-(laps[1]?.time||0)});$("lapCount").textContent=laps.length+" catatan";$("lapList").className="";$("lapList").innerHTML=laps.map((l,i)=>`<div class="lap"><span>Putaran ${laps.length-i}</span><b>${swFormat(l.time)}</b></div>`).join("")}
+function resetStopwatch(){clearInterval(swInterval);swRunning=false;swElapsed=0;laps=[];$("stopwatchDisplay").textContent="00:00.00";$("swStart").textContent="Mulai";$("lapCount").textContent="0 catatan";$("lapList").className="empty";$("lapList").textContent="Belum ada putaran"}
+function toggle24(){use24=!use24;$("formatSwitch").classList.toggle("on",use24);tick();renderWorld()}
+function toggleSeconds(){showSeconds=!showSeconds;$("secondsSwitch").classList.toggle("on",showSeconds);tick()}
+function toggleSound(){soundOn=!soundOn;$("soundSwitch").classList.toggle("on",soundOn);toast(soundOn?"Suara diaktifkan.":"Suara dimatikan.")}
+function toggleTheme(){dark=!dark;document.body.style.setProperty("--bg",dark?"#0b1020":"#eef2fb");document.body.style.setProperty("--panel",dark?"#141c2e":"#ffffff");document.body.style.setProperty("--panel2",dark?"#1b2640":"#e3e9f5");document.body.style.setProperty("--text",dark?"#f4f7ff":"#17223a");document.body.style.setProperty("--muted",dark?"#9ba8c2":"#64718b");document.body.style.setProperty("--line",dark?"#293550":"#d5deed");document.body.style.background=dark?"radial-gradient(circle at 80% -10%,#28345c 0,transparent 35%),var(--bg)":"var(--bg)";$("themeBtn").textContent=dark?"☼":"☾"}
+$("themeBtn").addEventListener("click",toggleTheme);
+if("Notification"in window&&Notification.permission==="default"){/* izin diminta saat pengguna membuat alarm, bukan otomatis */}
+$("alarmModal").addEventListener("click",e=>{if(e.target.id==="alarmModal")closeAlarmForm()});
+setInterval(tick,250);tick();renderAlarms();renderTimer();
+if("Notification"in window&&Notification.permission==="default"){$("alarmModal").addEventListener("click",()=>{}, {once:true})}
+</script>
+</body>
+</html>
